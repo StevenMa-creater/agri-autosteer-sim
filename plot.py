@@ -1,0 +1,15 @@
+import numpy as np, matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt, sim, warnings; warnings.filterwarnings("ignore")
+path = sim.make_field_path()
+fig, ax = plt.subplots(2, 1, figsize=(10, 7))
+ax[0].plot(path["x"], path["y"], "k--", lw=1, label="reference path")
+names = {"pp": "Pure Pursuit", "stanley": "Stanley", "lqr": "LQR", "lqi": "LQI + preview FF"}
+for c, n in names.items():
+    rec, _ = sim.run(c, seed=0, log=True)
+    ax[0].plot(rec[:, 1], rec[:, 2], lw=1.2, label=n)
+    ax[1].plot(rec[:, 0], 100 * rec[:, 3], lw=1, label=n)
+ax[0].set_xlim(120, 160); ax[0].set_aspect("equal"); ax[0].set_title("Headland U-turn (zoom)"); ax[0].legend(fontsize=8)
+ax[1].set_ylim(-15, 15); ax[1].set_xlabel("time [s]"); ax[1].set_ylabel("cross-track error [cm]")
+ax[1].axhline(2.5, color="grey", ls=":"); ax[1].axhline(-2.5, color="grey", ls=":")
+ax[1].set_title("Cross-track error, 2.5 m/s, 1° steering zero offset, 2% CAN frame loss"); ax[1].legend(fontsize=8, ncol=4)
+plt.tight_layout(); plt.savefig("tracking.png", dpi=130)

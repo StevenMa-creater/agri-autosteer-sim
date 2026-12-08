@@ -1,0 +1,4 @@
+__pycache__/
+cpp/vectors.csv
+cpp/test_autosteer
+results.json
